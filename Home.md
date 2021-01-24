@@ -12,6 +12,7 @@ EventRouter helps you organise your application domain events side-effects in a 
   - [Installation](https://github.com/ahmad-elassuty/event_router/wiki/Getting-Started#-installation)
   - [Publish your first event](https://github.com/ahmad-elassuty/event_router/wiki/Getting-Started#-publish-your-first-event)
 - [Configurations](https://github.com/ahmad-elassuty/event_router/wiki/Configurations)
+- [Events](https://github.com/ahmad-elassuty/event_router/wiki/Events)
 - [Publish Events](https://github.com/ahmad-elassuty/event_router/wiki/Publish-Events)
 - [Delivery Adapters](https://github.com/ahmad-elassuty/event_router/wiki/Delivery-Adapters)
 - [Serializers Adapters](https://github.com/ahmad-elassuty/event_router/wiki/Serializers-Adapters)
