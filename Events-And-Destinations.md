@@ -1,0 +1,117 @@
+# Events And Destinations
+
+# Events
+
+To organise your domain events and make it easier to find, `EventRouter` requires a class for each domain event. Those event classes must inherit from `EventRouter::Event` base class. For example, you can create a new `OrderPlaced` event like:
+
+```ruby
+class OrderPlaced < EventRouter::Event; end
+```
+
+## Destinations
+
+Each event can have one or more destinations. Also, your destinations must have a unique name within the event. If you are using `async` type delivery adapter, make sure that you don't rename or remove a destination till all scheduled events are processed.
+
+```ruby
+class OrderPlaced < EventRouter::Event
+  deliver_to :email_notifier, handler: EmailNotifier
+  deliver_to :email_notifier_2, handler: EmailNotifier, handler_method: :order_placed_2
+end
+```
+
+### Destination Options (deliver_to)
+
+Define destinations using `deliver_to` method. `deliver_to` method requires at least two attributes:
+
+ 1. A unique name for the consumer, that is used for internal mapping, e.g `email_notifier`
+ 2. `handler` attribute to define the destination class that should receive the event, e.g `EmailNotifier`
+
+```ruby
+class OrderPlaced < EventRouter::Event
+  deliver_to :email_notifier, handler: EmailNotifier
+end
+```
+
+You can also configure more options:
+
+#### `handler_method`
+
+Use this option to customise the name of the handler class method. By default it is set to the event class name, snake_cased.
+
+```ruby
+class OrderPlaced < EventRouter::Event
+  deliver_to :email_notifier, handler: EmailNotifier, handler_method: :order_placed
+end
+```
+
+#### `payload_method`
+
+You can send custom payload for each destination. The payload method will be invoked before calling the handler. Use this option to customise the name of the payload method. By default it is set to the `destination name + '_payload'` suffix.
+
+```ruby
+class OrderPlaced < EventRouter::Event
+  deliver_to :email_notifier, handler: EmailNotifier
+  deliver_to :email_notifier_2, handler: EmailNotifier, payload_method: :custom_email_notifier_payload
+
+  def email_notifier_payload
+    # [TODO] return custom payload to be sent with the event to the email_notifier destination.
+  end
+
+  def custom_email_notifier_payload
+    # [TODO] return custom payload to be sent with the event to the email_notifier_2 destination.
+  end
+end
+```
+
+#### `prefetch_payload`
+
+It is also possible to prefetch the payload in case you use `async` delivery adapter by enabling this option. In this case, the payload will be fetched before your worker is scheduled. Useful for future support of delayed destinations.
+
+```ruby
+class OrderPlaced < EventRouter::Event
+  deliver_to :email_notifier, handler: EmailNotifier, prefetch_payload: true
+end
+```
+
+**There are plans to support other options, e.g :delivery_adapter to be able to define the adapter on the destination level.
+
+## Handlers
+
+Once you have defined your domain event, you will also need to define the handler class. `EventRouter` will look by default for a class method with the same event name in the handler.
+
+The handler methods should receive a single hash argument that will have two keys:
+
+1. The `event` itself
+2. The custom `payload`, see [payload_method options](https://github.com/ahmad-elassuty/event_router/wiki/Events-And-Destinations#payload_method)
+
+```ruby
+class EmailNotifier
+  def self.order_placed(event:, payload:)
+    # [TODO] Handle the event here
+  end
+end
+```
+
+If `payload` is not needed, you can discard the payload:
+
+```ruby
+class EmailNotifier
+  def self.order_placed(event:, **_payload)
+    # [TODO] Handle the event here
+  end
+end
+```
+
+### Module type Handlers
+
+`EventRouter` does not put any constraints on the handler object, it can be a class as shown in the previous examples, or can be defined as module:
+
+```ruby
+module EmailNotifier
+  module_function
+
+  def order_placed(event:, payload:)
+    # [TODO] Handle the event here
+  end
+end
+```
