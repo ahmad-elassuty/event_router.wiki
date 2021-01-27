@@ -1,5 +1,3 @@
-# Publish Events
-
 ## Single Event
 
 You can publish a single event using `EventRouter.publish` method:
