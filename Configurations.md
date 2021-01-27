@@ -1,5 +1,3 @@
-# Configurations
-
 Those are set of options, the gem exposes to allow you customise the gem behaviour based on your needs. For the full list of options, please check [supported options section](https://github.com/ahmad-elassuty/event_router/wiki/Configurations#supported-options)
 
 ## Change Configurations
