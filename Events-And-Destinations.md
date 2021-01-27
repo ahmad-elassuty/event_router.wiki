@@ -1,6 +1,4 @@
-# Events And Destinations
-
-# Events
+## Events
 
 To organise your domain events and make it easier to find, `EventRouter` requires a class for each domain event. Those event classes must inherit from `EventRouter::Event` base class. For example, you can create a new `OrderPlaced` event like:
 
