@@ -6,7 +6,7 @@ One domain event can have multiple side-effects in your system, for example send
 
 ---
 
-### Index
+### Content
 
 - [Getting Started](https://github.com/ahmad-elassuty/event_router/wiki/Getting-Started)
   - [Installation](https://github.com/ahmad-elassuty/event_router/wiki/Getting-Started#-installation)
