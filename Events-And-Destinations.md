@@ -46,7 +46,7 @@ end
 
 #### `payload_method`
 
-You can send custom payload for each destination. The payload method will be invoked before calling the handler. Use this option to customise the name of the payload method. By default it is set to the `destination name + '_payload'` suffix.
+You can send custom payload for each destination. The payload method will be invoked before calling the handler if the event defines any. Use this option to customise the name of the payload method. By default it is set to the `destination name + '_payload'` suffix.
 
 ```ruby
 class OrderPlaced < EventRouter::Event
@@ -65,7 +65,7 @@ end
 
 #### `prefetch_payload`
 
-It is also possible to prefetch the payload in case you use `async` delivery adapter by enabling this option. In this case, the payload will be fetched before your worker is scheduled. Useful for future support of delayed destinations.
+It is also possible to prefetch the payload incase you use `async` delivery adapter by enabling this option. In this case, the payload will be fetched before your worker is scheduled.
 
 ```ruby
 class OrderPlaced < EventRouter::Event
