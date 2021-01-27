@@ -1,4 +1,4 @@
-You can configure how events are serialised before they are handed to the delivery backend. This is mainly to provide flexibility on how events are stored and maintain the objects structure on deserialisation. EventRouter currently supports two serialised adapters:
+You can configure how events are serialised before they are handed to the delivery backend. This is mainly to provide flexibility on how events are stored and maintain the objects structure on deserialisation. It is also for future flexibility of supporting other types of serialisation, e.g [MsgPack](https://github.com/msgpack/msgpack-ruby).
 
 ## Json (default)
 
@@ -55,3 +55,15 @@ Oj on the other hand can retain the attributes types after deserialisation:
  @payload={:attr_1=>1, :attr_2=>2},
  @uid="test">
 ```
+
+## Define your custom adapter
+
+- create a new class that inherits from `EventRouter::Serializers::Base`
+
+```ruby
+class CustomSerializerAdapter < EventRouter::Serializers::Base; end
+```
+
+- define `serialize` and `deserialize` methods. [Similar to Oj adapter](https://github.com/ahmad-elassuty/event_router/blob/master/lib/event_router/serializers/oj.rb)
+
+- register your adapter as explained in the [Configurations Wiki](https://github.com/ahmad-elassuty/event_router/wiki/Configurations)
