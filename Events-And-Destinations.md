@@ -8,6 +8,20 @@ To organise your domain events and make it easier to find, `EventRouter` require
 class OrderPlaced < EventRouter::Event; end
 ```
 
+The `EventRouter::Event` base class defines some general attributes for the event:
+
+- `uid`: Randomly generated UUID per event
+- `correlation_id`: Randomly generated UUID
+- `created_at`: defaults to `Time.now`
+- `payload`: All custom event attributes
+
+When you initialise your event, you can override any of the previous attributes and provide your event attributes:
+
+```ruby
+event_1 = OrderPlaced.new(uid: 'foo', correlation_id: 'bla', attr_1: 1, attr_2: 2)
+puts event.payload == { attr_1: 1, attr_2: 2 }
+```
+
 ## Destinations
 
 Each event can have one or more destinations. Also, your destinations must have a unique name within the event. If you are using `async` type delivery adapter, make sure that you don't rename or remove a destination till all scheduled events are processed.
