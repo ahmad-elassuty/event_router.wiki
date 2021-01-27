@@ -29,4 +29,4 @@ One domain event can have multiple side-effects in your system, for example send
 - [Serializer Adapters](https://github.com/ahmad-elassuty/event_router/wiki/Serializer-Adapters)
   - [Json](https://github.com/ahmad-elassuty/event_router/wiki/Serializer-Adapters#json)
   - [Oj](https://github.com/ahmad-elassuty/event_router/wiki/Serializer-Adapters#oj)
-- [Examples](https://github.com/ahmad-elassuty/event_router/wiki/Examples)
+- [Examples](https://github.com/ahmad-elassuty/event_router/tree/master/examples)
