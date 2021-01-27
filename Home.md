@@ -1,4 +1,4 @@
-Welcome to the **EventRouter** wiki! 📚 (Under construction 🚧)
+Welcome to the **EventRouter** wiki! 📚
 
 EventRouter helps you organise your application domain events in a simple and intuitive way.
 
