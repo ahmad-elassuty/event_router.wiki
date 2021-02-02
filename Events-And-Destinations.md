@@ -95,7 +95,7 @@ class OrderPlaced < EventRouter::Event
 end
 ```
 
-#### Other attributes
+### Destination custom options
 
 Like events, you can pass any options to the destination and access it through `options` method. Delivery adapters make use of those options to make routing decisions on destination level.
 
