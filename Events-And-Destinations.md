@@ -1,6 +1,6 @@
 ## Events
 
-To organise your domain events and make it easier to find, `EventRouter` requires a class for each domain event. Those event classes must inherit from `EventRouter::Event` base class. For example, you can create a new `OrderPlaced` event like:
+To organise your domain events, `EventRouter` requires a class for each event. Those event classes must inherit from `EventRouter::Event` base class. For example, you can create a new `OrderPlaced` event like:
 
 ```ruby
 class OrderPlaced < EventRouter::Event; end
@@ -20,6 +20,16 @@ event_1 = OrderPlaced.new(uid: 'foo', correlation_id: 'bla', attr_1: 1, attr_2: 
 puts event.payload == { attr_1: 1, attr_2: 2 }
 ```
 
+### Event custom options
+
+You can set custom options on the event level using `event_options` method that accepts a hash. The options will be available through the class and instance `options` method. Delivery adapters make use of those options to make routing decisions on event level.
+
+```ruby
+class OrderPlaced < EventRouter::Event
+  event_options queue: :orders, retry: 5
+end
+```
+
 ## Destinations
 
 Each event can have one or more destinations. Also, your destinations must have a unique name within the event. If you are using `async` type delivery adapter, make sure that you don't rename or remove a destination till all scheduled events are processed.
@@ -31,11 +41,11 @@ class OrderPlaced < EventRouter::Event
 end
 ```
 
-### Destination Options (deliver_to)
+### Destination attributes
 
 Define destinations using `deliver_to` method. `deliver_to` method requires at least two attributes:
 
- 1. A unique name for the consumer, that is used for internal mapping, e.g `email_notifier`
+ 1. A unique name for the destination. It is used for internal mapping, e.g `email_notifier`
  2. `handler` attribute to define the destination class that should receive the event, e.g `EmailNotifier`
 
 ```ruby
@@ -44,7 +54,7 @@ class OrderPlaced < EventRouter::Event
 end
 ```
 
-You can also configure more options:
+Destination also provide more attributes that can be configured to customise its behaviour:
 
 #### `handler_method`
 
@@ -85,7 +95,15 @@ class OrderPlaced < EventRouter::Event
 end
 ```
 
-**There are plans to support other options, e.g :delivery_adapter to be able to define the adapter on the destination level.
+#### Other attributes
+
+Like events, you can pass any options to the destination and access it through `options` method. Delivery adapters make use of those options to make routing decisions on destination level.
+
+```ruby
+class OrderPlaced < EventRouter::Event
+  deliver_to :mailer, handler: Mailer, queue: :mailer, retry: false
+end
+```
 
 ## Handlers
 
