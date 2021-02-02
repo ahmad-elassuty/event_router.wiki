@@ -26,6 +26,10 @@ To add your own custom adapter:
 class SidekiqDeliveryAdapter < EventRouter::DeliveryAdapters::Base; end
 ```
 
-- define `deliver` method that should accept an event. [Similar to Sidekiq adapter](https://github.com/ahmad-elassuty/event_router/blob/master/lib/event_router/delivery_adapters/sidekiq.rb#L19)
+- Define `deliver` method that should accept an event.
 
-- register your adapter as explained in the [Configurations Wiki](https://github.com/ahmad-elassuty/event_router/wiki/Configurations)
+- Define `deliver_async` method that should accept an event and deliver it to its destinations without blocking the current thread.
+
+- Register your adapter as explained in the [Configurations Wiki](https://github.com/ahmad-elassuty/event_router/wiki/Configurations)
+
+You can check Sidekiq adapter implementation [here](https://github.com/ahmad-elassuty/event_router/blob/master/lib/event_router/delivery_adapters/sidekiq.rb).
